@@ -1,0 +1,127 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ImageFit" Width="960" Height="680" MinWidth="700" MinHeight="470"
+        FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen" AllowDrop="True"
+        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#105563"/>
+    <SolidColorBrush x:Key="AccentText" Color="White"/>
+    <SolidColorBrush x:Key="Surface" Color="#F0F6F6"/>
+    <SolidColorBrush x:Key="Edge" Color="#C8D7DA"/>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="13,6"/>
+      <Setter Property="Margin" Value="0,2,7,2"/>
+      <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value="0.75"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/><Setter TargetName="Frame" Property="BorderThickness" Value="2"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/><Setter TargetName="Frame" Property="Background" Value="{DynamicResource Surface}"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="27"/></Style>
+    <Style TargetType="TextBox"><Setter Property="BorderBrush" Value="{DynamicResource Edge}"/><Setter Property="Padding" Value="5,3"/></Style>
+    <Style TargetType="Label"><Setter Property="Padding" Value="0,8,0,3"/></Style>
+  </Window.Resources>
+  <DockPanel Margin="22,14" LastChildFill="True">
+    <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <Viewbox Height="30" Width="30" Margin="0,0,9,0">
+            <Canvas Width="32" Height="32">
+              <Rectangle Fill="{DynamicResource Accent}" Width="32" Height="32" RadiusX="7" RadiusY="7"/>
+              <Path Stroke="{DynamicResource AccentText}" StrokeThickness="2" Data="M 6,12 L 6,6 12,6 M 20,6 L 26,6 26,12 M 6,20 L 6,26 12,26 M 20,26 L 26,26 26,20"/>
+              <Ellipse Width="5" Height="5" Canvas.Left="18" Canvas.Top="9" Fill="#FFCD6E"/>
+              <Path Fill="{DynamicResource AccentText}" Data="M 9,22 L 14,12 18,18 20,16 23,22 Z"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock Text="ImageFit" FontSize="26" FontWeight="SemiBold" />
+        </StackPanel>
+        <TextBlock Text="{DynamicResource subtitle}" TextWrapping="Wrap" Margin="0,2,160,0"/>
+      </StackPanel>
+      <ComboBox x:Name="Language" HorizontalAlignment="Right" VerticalAlignment="Top" Width="128"
+                AutomationProperties.Name="{DynamicResource language}" SelectedIndex="0">
+        <ComboBoxItem Content="English"/><ComboBoxItem Content="Tiếng Việt"/>
+      </ComboBox>
+    </Grid>
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+      <TextBlock x:Name="Status" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,0,0,6"/>
+      <WrapPanel>
+        <Button x:Name="Generate" Content="{DynamicResource generate}"/>
+        <Button x:Name="Save" Background="{DynamicResource Accent}" BorderBrush="{DynamicResource Accent}" Foreground="{DynamicResource AccentText}" FontWeight="SemiBold" Content="{DynamicResource save}"/>
+        <Button x:Name="Cancel" Content="{DynamicResource cancel}" Visibility="Collapsed"/>
+      </WrapPanel>
+    </StackPanel>
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="306"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Background="{DynamicResource Surface}" CornerRadius="9" Padding="14,10,6,10">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel x:Name="Settings" Margin="0,0,9,0">
+          <TextBlock Text="{DynamicResource settings}" FontSize="18" FontWeight="SemiBold"/>
+          <Label Content="{DynamicResource sizeMode}" Target="{Binding ElementName=Mode}"/>
+          <ComboBox x:Name="Mode" SelectedIndex="0" AutomationProperties.Name="{DynamicResource sizeMode}">
+            <ComboBoxItem Content="{DynamicResource original}"/><ComboBoxItem Content="{DynamicResource fit}"/><ComboBoxItem Content="{DynamicResource crop}"/>
+          </ComboBox>
+          <Label Content="{DynamicResource preset}" Target="{Binding ElementName=Preset}"/>
+          <ComboBox x:Name="Preset" SelectedIndex="0" AutomationProperties.Name="{DynamicResource preset}">
+            <ComboBoxItem Content="{DynamicResource presetCustom}"/>
+            <ComboBoxItem Content="1:1 · 1080 × 1080"/>
+            <ComboBoxItem Content="1:1 · 2000 × 2000"/>
+            <ComboBoxItem Content="16:9 · 1920 × 1080"/>
+            <ComboBoxItem Content="4:3 · 1600 × 1200"/>
+          </ComboBox>
+          <UniformGrid x:Name="Dimensions" Columns="2">
+            <StackPanel Margin="0,0,6,0"><Label Content="{DynamicResource width}" Target="{Binding ElementName=WidthBox}"/>
+              <TextBox x:Name="WidthBox" Text="1600" AutomationProperties.Name="{DynamicResource width}"/></StackPanel>
+            <StackPanel><Label Content="{DynamicResource height}" Target="{Binding ElementName=HeightBox}"/>
+              <TextBox x:Name="HeightBox" Text="1200" AutomationProperties.Name="{DynamicResource height}"/></StackPanel>
+          </UniformGrid>
+          <Label Content="{DynamicResource rotate}" Target="{Binding ElementName=Rotation}"/>
+          <ComboBox x:Name="Rotation" SelectedIndex="0" AutomationProperties.Name="{DynamicResource rotate}">
+            <ComboBoxItem Content="0°"/><ComboBoxItem Content="90°"/><ComboBoxItem Content="180°"/><ComboBoxItem Content="270°"/>
+          </ComboBox>
+          <Label Content="{DynamicResource format}" Target="{Binding ElementName=Format}"/>
+          <ComboBox x:Name="Format" SelectedIndex="0" AutomationProperties.Name="{DynamicResource format}"><ComboBoxItem Content="JPEG"/><ComboBoxItem Content="PNG"/></ComboBox>
+          <Label Content="{DynamicResource quality}" Target="{Binding ElementName=Quality}"/>
+          <TextBox x:Name="Quality" Text="85" AutomationProperties.Name="{DynamicResource quality}"/>
+          <Label Content="{DynamicResource maxKb}" Target="{Binding ElementName=MaxKb}"/>
+          <TextBox x:Name="MaxKb" Text="" AutomationProperties.Name="{DynamicResource maxKb}"/>
+          <CheckBox x:Name="Dpi" Content="{DynamicResource dpi}" Margin="0,12,0,4"/>
+          <TextBlock Text="{DynamicResource metadata}" TextWrapping="Wrap" FontSize="13"/>
+          <Label Content="{DynamicResource folder}" Target="{Binding ElementName=Folder}"/>
+          <DockPanel><Button x:Name="Browse" DockPanel.Dock="Right" Content="{DynamicResource browse}" Margin="5,0,0,0"/>
+            <TextBox x:Name="Folder" AutomationProperties.Name="{DynamicResource folder}"/></DockPanel>
+        </StackPanel>
+      </ScrollViewer>
+      </Border>
+      <Grid Grid.Column="2" Margin="0,10,0,0">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="0.9*"/></Grid.RowDefinitions>
+        <TextBlock Text="{DynamicResource batch}" FontSize="18" FontWeight="SemiBold"/>
+        <WrapPanel Grid.Row="1" Margin="0,5,0,5">
+          <Button x:Name="Add" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Content="{DynamicResource add}"/><Button x:Name="Remove" Content="{DynamicResource remove}"/>
+          <Button x:Name="Clear" Content="{DynamicResource clear}"/>
+        </WrapPanel>
+        <ListBox BorderBrush="{DynamicResource Edge}" x:Name="Files" Grid.Row="2" AutomationProperties.Name="{DynamicResource batch}"
+                 VirtualizingStackPanel.IsVirtualizing="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate><DataTemplate>
+            <StackPanel Margin="4,2">
+              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding Detail}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+        <Border Grid.Row="3" Margin="0,10,0,0" Background="{DynamicResource Surface}" CornerRadius="8" Padding="8"><Image x:Name="Photo"  StretchDirection="DownOnly" AutomationProperties.Name="{DynamicResource thumbnail}"/></Border>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>
